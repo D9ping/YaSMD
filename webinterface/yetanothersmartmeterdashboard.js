@@ -5,7 +5,13 @@ var firstGasDate = new Date(2022, 1, 1, 0, 0, 0, 0);
 // Change to the first selectable date for gas use per day:
 var firstDataMonth = new Date(2022, 1, 1, 0, 0, 0, 0);
 
+var graphPower;
 function loadPowerGraph(csvfile) {
+    if (graphPower) {
+	graphPower.updateOptions({ file: csvfile });
+        return;
+    }
+
     graphPower = new Dygraph(
         document.getElementById("divGraphPower"),
         csvfile,
@@ -48,7 +54,13 @@ function loadPowerGraph(csvfile) {
     );
 }
 
+var graphGas;
 function loadGasGraph(csvfile) {
+    if (graphGas) {
+	graphGas.updateOptions({ file: csvfile });
+        return;
+    }
+
     graphGas = new Dygraph(
         document.getElementById("divGraphGas"),
         csvfile,
@@ -121,8 +133,14 @@ function barChartPlotter(e) {
     }
 }
 
+var graphGasMonth;
 function loadGasMonthGraph(csvfile) {
-    graphGas = new Dygraph(
+    if (graphGasMonth) {
+        graphGasMonth.updateOptions({ file: csvfile });
+        return;
+    }
+
+    graphGasMonth = new Dygraph(
         document.getElementById("divGraphGasMonth"),
         csvfile, {
             includeZero: true,
@@ -266,7 +284,7 @@ spanGasRate.addEventListener('click', function() {
         if (newGasRate !== "") {
             spanGasRate.textContent = newGasRate;
             window.localStorage.setItem("gasRate", newGasRate);
-        } 
+        }
     }
 });
 
